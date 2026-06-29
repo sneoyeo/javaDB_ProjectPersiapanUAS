@@ -7,6 +7,7 @@ package controller;
 import dao.StudentDAO;
 import java.util.List;
 import model.Student;
+import java.sql.SQLException;
 /**
  *
  * @author ASUS
@@ -17,7 +18,17 @@ public class StudentController {
     public StudentController() {
     }
     public int create(Student student) {
-        return this.studentDAO.create(student);
+        if (student.getName().trim().length() <3){
+        return -1;
+        }
+        if(!student.getNim().startsWith("10")){
+            return -2;
+        }
+         if (student.getProdi().trim().isEmpty()) {
+            return -3;
+        }
+        student.setName(student.getName().trim());
+        return studentDAO.create(student);
     }
     public List<Student> getStudent() {
         return this.studentDAO.getStudent();
@@ -29,15 +40,25 @@ public class StudentController {
         return studentDAO.countStudent();
     }
     public int update(Student student, String nim) {
-        return this.studentDAO.update(student, nim);
-    }
+        if (student.getName().trim().length() < 3) {
+            return -1;
+        }
+        student.setName(student.getName().trim());
+        return studentDAO.update(student, nim);
+        }
     public int delete(String nim) {
-        return this.studentDAO.delete(nim);
+        if (nim == null || nim.trim().isEmpty()) {
+            return -1;
+        }
+        return studentDAO.delete(nim);
     }
     public Student search(String nim){
-        return this.studentDAO.search(nim);
+        if (nim.trim().isEmpty()) {
+            return null;
+        }
+        return studentDAO.search(nim);
     }   
     public List<Student> getStudent(int page, int limit){
         return studentDAO.getStudent(page, limit);
-    }   
-}
+    }
+}   

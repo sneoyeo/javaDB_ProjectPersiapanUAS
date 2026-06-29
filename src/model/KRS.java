@@ -17,6 +17,7 @@ public class KRS {
     private Lecturer lecturer;
     private int semester;
     private String grade;
+    private Student student;
     
     public KRS(Course course, double score){
         this.course = course;
@@ -32,6 +33,12 @@ public class KRS {
     public Lecturer getLecturer(){
         return lecturer;
     }
+    public void setStudent(Student student){
+        this.student = student;
+    }
+    public Student getStudent(){
+        return student;
+    }
     public Course getCourse(){
         return course;
     }
@@ -40,6 +47,9 @@ public class KRS {
     }
     public String getGrade (){
         return grade;
+    }
+    public int getSemester(){
+        return semester;
     }
     public String setGrade () {
         if(score >= 85)

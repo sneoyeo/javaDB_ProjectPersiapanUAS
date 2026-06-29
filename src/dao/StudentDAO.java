@@ -97,10 +97,11 @@ public class StudentDAO {
    }
    
    public Student search(String nim){
+   System.out.println("Mencari NIM : " + nim);
    Student student = null;
-   
+
     try{
-        String sql = "SELECT * FROM students WHERE nim=?";
+        String sql = "SELECT * FROM students WHERE NIM=?";
         PreparedStatement stmt = connection.prepareStatement(sql);
         stmt.setString(1, nim);
 
@@ -111,7 +112,8 @@ public class StudentDAO {
             String name = rs.getString("name");
             String prodi = rs.getString("prodi");
 
-            student = new Student(nim, name, idCard, prodi);
+            student = new Student(idCard,name, nim, prodi);
+            
         }
 
         }catch(SQLException e){

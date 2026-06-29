@@ -20,6 +20,7 @@ public class Student extends Person {
     private String prodi;
     private String idCard;
     private ArrayList<KRS> krslist;
+    private int limit = 10;
    
     public Student(String idCard, String name, String nim, String prodi) {
         super(idCard, name);
@@ -46,5 +47,19 @@ public String getProdi() {
 }
 public void addKRS(KRS krs){
     krslist.add(krs);
+}
+public void setName(String name){
+    this.name = name;
+}
+public void setNim(String nim){
+    this.nim = nim;
+}
+
+public void setProdi(String prodi){
+    this.prodi = prodi;
+}
+
+public void setIdCard(String idCard){
+    this.idCard = idCard;
 }
 }

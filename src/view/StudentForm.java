@@ -284,36 +284,53 @@ public StudentForm() throws SQLException {
 
     private void jButton3SimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3SimpanActionPerformed
         // TODO add your handling code here:
-      String name = this.jTextFieldName.getText();
-      String idCard = this.jTextFieidCard.getText();
-      String NIM = this.jTextFieldNIM.getText();
-      String prodi = this.jComboBoxProdi.getSelectedItem().toString();
-      
-      if (!name.isEmpty() && !idCard.isEmpty() && !prodi.isEmpty()) {
-         Student student = new Student(idCard, name, NIM, prodi);
-
-         try {
+    String name = this.jTextFieldName.getText();
+    String idCard = this.jTextFieidCard.getText();
+    String nim = this.jTextFieldNIM.getText();
+    String prodi = this.jComboBoxProdi.getSelectedItem().toString();
+    
+    if (!name.isEmpty() && !idCard.isEmpty() && !nim.isEmpty()) {
+        Student student = new Student(idCard, name, nim, prodi);
+        try {
             int res;
             if (this.selectedNIM != null) {
-               res = this.controller.update(student, this.selectedNIM);
-            } else {
-               res = this.controller.create(student);
-            }
-
-            if (res == 1) {
-               JOptionPane.showMessageDialog(this, "User created successfully ", "Success", 1);
-               this.selectedNIM = null;
-               this.clearForm();
-               this.loadStudentData();
-            } else {
-               JOptionPane.showMessageDialog(this, "Error occurred while inserting ", "Error", 0);
-            }
-         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", 0);
-         }
-      } else {
-         JOptionPane.showMessageDialog(this, "Please fill in all fields ", "Input Error", 0);
-      }
+                res = this.controller.update(student, this.selectedNIM);
+        } else {
+            res = this.controller.create(student);
+        }
+        switch (res) {
+            case 1:
+                JOptionPane.showMessageDialog(this, "Student saved successfully.",
+                        "Success",JOptionPane.INFORMATION_MESSAGE);
+                this.selectedNIM = null;
+                clearForm();
+                loadStudentData();
+                break;
+            case -1:
+                JOptionPane.showMessageDialog(this,"Student name must contain at least 3 characters.",
+                        "Validation Error",JOptionPane.WARNING_MESSAGE);
+                break;
+            case -2:
+                JOptionPane.showMessageDialog(this, "Student ID (NIM) must start with '10'.",
+                        "Validation Error",JOptionPane.WARNING_MESSAGE);
+                break;
+            case -3:
+                JOptionPane.showMessageDialog(this, "Please select a study program.",
+                        "Validation Error", JOptionPane.WARNING_MESSAGE);
+                break;
+            default:
+                JOptionPane.showMessageDialog(this, "Failed to save student data.",
+                        "Error",JOptionPane.ERROR_MESSAGE);
+                break;
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this,ex.getMessage(), "Database Error",
+                JOptionPane.ERROR_MESSAGE);
+    }
+    } else {
+        JOptionPane.showMessageDialog(this, "Please fill in all required fields.",
+            "Input Error",JOptionPane.WARNING_MESSAGE);
+    }
     }//GEN-LAST:event_jButton3SimpanActionPerformed
 
     private void jTextFieldNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNameActionPerformed

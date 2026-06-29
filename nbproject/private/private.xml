@@ -17,6 +17,10 @@
             <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/controller/LecturerController.java</file>
             <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/controller/StudentController.java</file>
             <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/view/StudentForm.java</file>
+            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/model/KRS.java</file>
+            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/model/Lecturer.java</file>
+            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/dao/KRSDao.java</file>
+            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/JavaApplication5/src/controller/KRSController.java</file>
         </group>
     </open-files>
 </project-private>

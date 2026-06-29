@@ -93,18 +93,74 @@ public int update(Course course,String code) {
 public int delete(String courseCode) {
     try {
         String sql = "DELETE FROM courses WHERE Code=?";
-
         PreparedStatement stmt = connection.prepareStatement(sql);
+        
         stmt.setString(1, courseCode);
-
         stmt.executeUpdate();
-
         return 1;
-
     } catch (SQLException e) {
         e.printStackTrace();
         return 0;
     }
+}
+public Course search(String code){
+    Course course = null;
+    
+    try{
+        String sql = "SELECT * FROM courses WHERE code=?";
+        PreparedStatement stmt = connection.prepareStatement(sql);
+
+        stmt.setString(1, code);
+        ResultSet rs = stmt.executeQuery();
+        if(rs.next()){
+            String name = rs.getString("name");
+            int sks = rs.getInt("sks");
+            int semester = rs.getInt("semester");
+            course = new Course(code,name,sks,semester);
+        }
+    }catch(SQLException e){
+        e.printStackTrace();
+    }
+    return course;
+}
+public List<Course> getCourseByPage(int page, int limit) {
+    List<Course> courses = new ArrayList<>();
+    
+    try {
+        int offset = (page - 1) * limit;
+        String sql = "SELECT * FROM courses LIMIT ? OFFSET ?";
+        PreparedStatement stmt = connection.prepareStatement(sql);
+
+        stmt.setInt(1, limit);
+        stmt.setInt(2, offset);
+        ResultSet rs = stmt.executeQuery();
+
+        while (rs.next()) {
+             String code = rs.getString("code");
+            String name = rs.getString("name");
+            int sks = rs.getInt("sks");
+            int semester = rs.getInt("semester");
+            courses.add(new Course(code, name, sks, semester));
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+        return courses;
+}
+public int countCourse() {
+    int total = 0;
+    
+    try {
+        String sql = "SELECT COUNT(*) AS total FROM courses";
+        PreparedStatement stmt = connection.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery();
+        if (rs.next()) {
+            total = rs.getInt("total");
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+    return total;
 }
 }
 

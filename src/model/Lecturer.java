@@ -39,8 +39,17 @@ public class Lecturer extends Person {
     public void setExpertise(String expertise){
         this.expertise=expertise;
     }
-@Override
-public String toString(){
-    return this.name;
+    public void setName(String name){
+        this.name = name;
+    }
+    public void setNidn(String nidn){
+        this.nidn = nidn;
+    }
+    public void setIdCard(String idCard){
+        this.idCard = idCard;
 }
+@Override
+    public String toString(){
+        return this.name;
+    }
 }

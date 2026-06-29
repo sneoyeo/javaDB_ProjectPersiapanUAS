@@ -44,4 +44,16 @@ public class Course {
     public int getSemester(){
         return semester;
     }
+    public void setCode(String code){
+        this.code = code;
+    }
+    public void setCourseName(String courseName){
+        this.courseName = courseName;
+    }
+    public void setSKS(int sks){
+        this.sks = sks;
+    }
+    public void setSemester(int semester){
+    this.semester = semester;
+    }   
 }

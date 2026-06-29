@@ -95,4 +95,62 @@ public class LecturerDAO {
             return 0;
         }
     }
+    public Lecturer search(String nidn){
+    Lecturer lecturer = null;
+        try{
+        String sql = "SELECT * FROM lecturers WHERE nidn=?";
+        PreparedStatement stmt = connection.prepareStatement(sql);
+
+        stmt.setString(1, nidn);
+        ResultSet rs = stmt.executeQuery();
+
+            if(rs.next()){
+                String idCard = rs.getString("idCard");
+                String name = rs.getString("name");
+                String expertise = rs.getString("expertise");
+                lecturer = new Lecturer(idCard,name,nidn,expertise);
+            }
+        }catch(SQLException e){
+        e.printStackTrace();
+        }
+            return lecturer;
+    }
+    public List<Lecturer> getLecturerByPage(int page, int limit) {
+    List<Lecturer> lecturers = new ArrayList<>();
+
+    try {
+        int offset = (page - 1) * limit;
+        String sql = "SELECT * FROM lecturers LIMIT ? OFFSET ?";
+        PreparedStatement stmt = connection.prepareStatement(sql);
+
+        stmt.setInt(1, limit);
+        stmt.setInt(2, offset);
+        ResultSet rs = stmt.executeQuery();
+        while(rs.next()){
+            String idCard = rs.getString("idCard");
+            String name = rs.getString("name");
+            String nidn = rs.getString("nidn");
+            String expertise = rs.getString("expertise");
+            lecturers.add(new Lecturer(idCard,name,nidn,expertise));
+        }
+    } catch(SQLException e){
+        e.printStackTrace();
+    }
+        return lecturers;
+    }
+    public int countLecturer(){
+    int total = 0;
+    
+    try{
+        String sql = "SELECT COUNT(*) AS total FROM lecturers";
+        PreparedStatement stmt = connection.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery();
+        if(rs.next()){
+            total = rs.getInt("total");
+        }
+    }catch(SQLException e){
+        e.printStackTrace();
+    }
+        return total;
+    }
 }
